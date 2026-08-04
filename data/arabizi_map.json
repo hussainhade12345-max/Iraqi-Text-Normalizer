@@ -1,0 +1,119 @@
+{
+  "_meta": {
+    "description": "Iraqi Arabizi (Franco-Arabic) to Arabic character mapping table, part of IANLP",
+    "version": "0.1.0",
+    "notes": "Mappings prioritize Iraqi dialect pronunciation over MSA where they diverge (e.g. ch for چ, g for گ). Ambiguous digits are listed under 'ambiguous' with disambiguation hints for context-based resolution."
+  },
+
+  "unambiguous_digits": {
+    "2": "ء",
+    "3": "ع",
+    "5": "خ",
+    "6": "ط",
+    "7": "ح",
+    "8": "ق",
+    "9": "ق"
+  },
+
+  "ambiguous": {
+    "3": {
+      "default": "ع",
+      "alternates": [],
+      "note": "Generally unambiguous in Iraqi Arabizi, kept here for completeness"
+    },
+    "7": {
+      "default": "ح",
+      "alternates": ["ه"],
+      "note": "Rare confusion with ه in fast typing; context model should default to ح"
+    },
+    "9": {
+      "default": "ق",
+      "alternates": ["ک", "گ"],
+      "note": "In Iraqi usage 9 sometimes represents گ (g-sound) instead of ق depending on regional pronunciation of qaf as g. Needs word-list lookup against dialect_lexicon.csv to disambiguate (e.g. '9alb' = قلب vs Gulf-style 'gahwa')"
+    },
+    "kh": {
+      "default": "خ",
+      "alternates": [],
+      "note": "Digraph, resolved before single-char pass"
+    },
+    "gh": {
+      "default": "غ",
+      "alternates": [],
+      "note": "Digraph, resolved before single-char pass"
+    },
+    "th": {
+      "default": "ث",
+      "alternates": ["ذ"],
+      "note": "Ambiguous between ث and ذ; Iraqi dialect frequently merges both toward /θ/ or /d/. Needs lexicon lookup."
+    },
+    "dh": {
+      "default": "ذ",
+      "alternates": [],
+      "note": "Digraph, resolved before single-char pass"
+    },
+    "sh": {
+      "default": "ش",
+      "alternates": [],
+      "note": "Digraph, resolved before single-char pass"
+    },
+    "ch": {
+      "default": "چ",
+      "alternates": ["تش"],
+      "note": "Iraqi-specific: 'ch' usually maps to چ (Persian-borrowed letter used heavily in Iraqi dialect, e.g. چاي). MSA transliterators often skip this letter — IANLP should not."
+    },
+    "g": {
+      "default": "گ",
+      "alternates": ["ق"],
+      "note": "Iraqi-specific: many Iraqi dialect words pronounce ق as گ (e.g. گال instead of قال). Distinct from Gulf/Najdi 'g' usage but phonetically similar. Needs lexicon-based disambiguation against dialect_lexicon.csv headword list."
+    },
+    "a": {
+      "default": "ا",
+      "alternates": ["َ", "ع"],
+      "note": "Vowel, highly ambiguous — short fatha vs alef vs occasionally stands in for ع in casual typing (e.g. '3arabi' vs 'arabi')"
+    },
+    "e": {
+      "default": "ي",
+      "alternates": ["ِ", "ا"],
+      "note": "Iraqi dialect imala (vowel raising) makes e/i highly ambiguous between ي and كسرة"
+    },
+    "i": {
+      "default": "ي",
+      "alternates": ["ِ"],
+      "note": "Vowel ambiguity between long ي and short kasra"
+    },
+    "o": {
+      "default": "و",
+      "alternates": ["ُ"],
+      "note": "Vowel ambiguity between long و and short damma"
+    },
+    "u": {
+      "default": "و",
+      "alternates": ["ُ"],
+      "note": "Vowel ambiguity between long و and short damma"
+    }
+  },
+
+  "letters": {
+    "b": "ب",
+    "t": "ت",
+    "j": "ج",
+    "d": "د",
+    "r": "ر",
+    "z": "ز",
+    "s": "س",
+    "f": "ف",
+    "q": "ق",
+    "k": "ك",
+    "l": "ل",
+    "m": "م",
+    "n": "ن",
+    "h": "ه",
+    "w": "و",
+    "y": "ي",
+    "p": "پ"
+  },
+
+  "digraphs_priority_order": ["kh", "gh", "th", "dh", "sh", "ch"],
+
+  "reverse_notes": "For Arabic-to-Arabizi direction, this map should be inverted with the 'default' values taking priority. چ -> ch and گ -> g are the two Iraqi-specific letters most transliteration tools (built for MSA) get wrong — flag these as the toolkit's key differentiator in README."
+}
